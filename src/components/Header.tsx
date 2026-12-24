@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, about, projects, blog } from "@/resources";
+import { routes, display, person } from "@/resources";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageToggle } from "./LanguageToggle";
@@ -76,7 +76,7 @@ export const Header = () => {
         }}
       >
         <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
-          {display.location && <Row s={{ hide: true }}>{person.location}</Row>}
+          {display.location && <Row s={{ hide: true }}>{t("person.location")}</Row>}
         </Row>
         <Row fillWidth horizontal="center">
           <Row
@@ -99,7 +99,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="person"
                       href="/about"
-                      label={about.label}
+                      label={t("nav.about")}
                       selected={pathname === "/about"}
                     />
                   </Row>
@@ -118,7 +118,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="rocket"
                       href="/projects"
-                      label={projects.label}
+                      label={t("nav.projects")}
                       selected={pathname.startsWith("/projects")}
                     />
                   </Row>
@@ -137,7 +137,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="book"
                       href="/blog"
-                      label={blog.label}
+                      label={t("nav.blog")}
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>

@@ -18,6 +18,7 @@ import { LocaleContent } from "@/components/LocaleContent";
 import { T } from "@/components/T";
 import styles from "@/components/about/about.module.scss";
 import React from "react";
+import type { About as AboutContent } from "@/types";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -42,39 +43,127 @@ function getProjectKey(company: string): string {
   return map[company] || company.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-function getSkillKey(title: string): string | null {
-  const map: Record<string, string> = {
-    "Programming Languages": "aboutPage.skills.programming.desc",
-    "Frontend Development": "aboutPage.skills.frontend.desc",
-    "Backend & Frameworks": "aboutPage.skills.backend.desc",
-    Database: "aboutPage.skills.database.desc",
-    "Development, DevOps & CMS": "aboutPage.skills.devops.desc",
-    "Data Analysis": "aboutPage.skills.dataanalysis.desc",
-    "Design & Collaboration": "aboutPage.skills.design.desc",
-    "Soft Skills": "aboutPage.skills.softskills.desc",
-  };
-  return map[title] || null;
+const skillKeys: Record<string, string> = {
+  "Programming Languages": "skills.programming",
+  "Frontend Development": "skills.frontend",
+  "Backend & Frameworks": "skills.backend",
+  "Mobile & E-commerce": "skills.mobile",
+  Database: "skills.database",
+  "Development, DevOps & CMS": "skills.devops",
+  "Data Analysis": "skills.dataAnalysis",
+  "Design & Collaboration": "skills.design",
+  "Soft Skills": "skills.softSkills",
+};
+
+function ExperienceList({ experiences }: { experiences: AboutContent["work"]["experiences"] }) {
+  return (
+    <Column fillWidth gap="l" marginBottom="40">
+      {experiences.map((experience, index) => {
+        const projectKey = getProjectKey(experience.company);
+        return (
+          <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
+            <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
+              <Text id={experience.company} variant="heading-strong-l">
+                <LocaleContent kh={`experience.${projectKey}.company`}>
+                    {experience.company}
+                  </LocaleContent>
+              </Text>
+              <Text variant="heading-default-xs" onBackground="neutral-weak">
+                {experience.timeframe}
+              </Text>
+            </Row>
+            <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
+              <LocaleContent kh={`experience.${projectKey}.role`}>
+                {experience.role}
+              </LocaleContent>
+            </Text>
+            <Column as="ul" gap="16">
+              {experience.achievements.map(
+                (achievement: React.ReactNode, idx: number) => (
+                  <Text
+                    as="li"
+                    variant="body-default-m"
+                    key={`${experience.company}-${idx}`}
+                  >
+                    <LocaleContent kh={`experience.${projectKey}.desc${idx + 1}`}>
+                      {achievement}
+                    </LocaleContent>
+                  </Text>
+                ),
+              )}
+            </Column>
+            {experience.links && (
+              <Row gap="8" wrap paddingTop="12">
+                {experience.links.map((link) => (
+                  <Button
+                    key={link.href}
+                    href={link.href}
+                    prefixIcon={link.icon}
+                    label={link.label}
+                    size="s"
+                    weight="default"
+                    variant="secondary"
+                  />
+                ))}
+              </Row>
+            )}
+            {experience.images && experience.images.length > 0 && (
+              <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
+                {experience.images.map((image, index) => (
+                  <Row
+                    key={index}
+                    border="neutral-medium"
+                    radius="m"
+                    minWidth={image.width}
+                    height={image.height}
+                  >
+                    <Media
+                      enlarge
+                      radius="m"
+                      sizes={image.width.toString()}
+                      alt={image.alt}
+                      src={image.src}
+                    />
+                  </Row>
+                ))}
+              </Row>
+            )}
+          </Column>
+        );
+      })}
+    </Column>
+  );
 }
 
 export default function About() {
   const structure = [
     {
       title: about.intro.title,
+      labelKey: "about.title",
       display: about.intro.display,
       items: [],
     },
     {
+      title: about.experience.title,
+      labelKey: "aboutPage.experience.title",
+      display: about.experience.display,
+      items: about.experience.experiences.map((experience) => experience.company),
+    },
+    {
       title: about.work.title,
+      labelKey: "aboutPage.work.title",
       display: about.work.display,
       items: about.work.experiences.map((experience) => experience.company),
     },
     {
       title: about.studies.title,
+      labelKey: "aboutPage.education.title",
       display: about.studies.display,
       items: about.studies.institutions.map((institution) => institution.name),
     },
     {
       title: about.technical.title,
+      labelKey: "aboutPage.skills.title",
       display: about.technical.display,
       items: about.technical.skills.map((skill) => skill.title),
     },
@@ -125,13 +214,13 @@ export default function About() {
             <Avatar src={person.avatarAbout ?? person.avatar} size="xl" />
             <Row gap="8" vertical="center">
               <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
+              <T k="person.location" />
             </Row>
             {person.languages && person.languages.length > 0 && (
               <Row wrap gap="8">
                 {person.languages.map((language, index) => (
                   <Tag key={index} size="l">
-                    {language}
+                    <T k={`language.${language}`} />
                   </Tag>
                 ))}
               </Row>
@@ -179,7 +268,7 @@ export default function About() {
               variant="display-default-xs"
               onBackground="neutral-weak"
             >
-              {person.role}
+              <T k="person.role" />
             </Text>
             {social.length > 0 && (
               <Row
@@ -233,69 +322,28 @@ export default function About() {
             </Column>
           )}
 
+          {about.experience.display && (
+            <>
+              <Heading
+                as="h2"
+                id={about.experience.title}
+                variant="display-strong-s"
+                marginBottom="m"
+              >
+                <LocaleContent kh="aboutPage.experience.title">
+                  {about.experience.title}
+                </LocaleContent>
+              </Heading>
+              <ExperienceList experiences={about.experience.experiences} />
+            </>
+          )}
+
           {about.work.display && (
             <>
               <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
                 <LocaleContent kh="aboutPage.work.title">{about.work.title}</LocaleContent>
               </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience, index) => {
-                  const projectKey = getProjectKey(experience.company);
-                  return (
-                    <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                      <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                        <Text id={experience.company} variant="heading-strong-l">
-                          {experience.company}
-                        </Text>
-                        <Text variant="heading-default-xs" onBackground="neutral-weak">
-                          {experience.timeframe}
-                        </Text>
-                      </Row>
-                      <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                        <LocaleContent kh={`aboutPage.project.${projectKey}.role`}>
-                          {experience.role}
-                        </LocaleContent>
-                      </Text>
-                      <Column as="ul" gap="16">
-                        {experience.achievements.map(
-                          (achievement: React.ReactNode, idx: number) => (
-                            <Text
-                              as="li"
-                              variant="body-default-m"
-                              key={`${experience.company}-${idx}`}
-                            >
-                              <LocaleContent kh={`aboutPage.project.${projectKey}.desc${idx + 1}`}>
-                                {achievement}
-                              </LocaleContent>
-                            </Text>
-                          ),
-                        )}
-                      </Column>
-                      {experience.images && experience.images.length > 0 && (
-                        <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                          {experience.images.map((image, index) => (
-                            <Row
-                              key={index}
-                              border="neutral-medium"
-                              radius="m"
-                              minWidth={image.width}
-                              height={image.height}
-                            >
-                              <Media
-                                enlarge
-                                radius="m"
-                                sizes={image.width.toString()}
-                                alt={image.alt}
-                                src={image.src}
-                              />
-                            </Row>
-                          ))}
-                        </Row>
-                      )}
-                    </Column>
-                  );
-                })}
-              </Column>
+              <ExperienceList experiences={about.work.experiences} />
             </>
           )}
 
@@ -338,26 +386,20 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l">
                 {about.technical.skills.map((skill, index) => {
-                  const khDescKey = getSkillKey(skill.title);
+                  const skillKey = skillKeys[skill.title] ?? skill.title;
                   return (
                     <Column key={`${skill.title}-${index}`} fillWidth gap="4">
                       <Text id={skill.title} variant="heading-strong-l">
-                        {skill.title}
+                        <LocaleContent kh={skillKey}>{skill.title}</LocaleContent>
                       </Text>
                       <Text variant="body-default-m" onBackground="neutral-weak">
-                        {khDescKey ? (
-                          <LocaleContent kh={khDescKey}>
-                            {skill.description}
-                          </LocaleContent>
-                        ) : (
-                          skill.description
-                        )}
+                        <LocaleContent kh={`${skillKey}.desc`}>{skill.description}</LocaleContent>
                       </Text>
                       {skill.tags && skill.tags.length > 0 && (
                         <Row wrap gap="8" paddingTop="8">
                           {skill.tags.map((tag, tagIndex) => (
                             <Tag key={`${skill.title}-${tagIndex}`} size="l" prefixIcon={tag.icon}>
-                              {tag.name}
+                              <LocaleContent kh={`softSkills.${tag.icon}`}>{tag.name}</LocaleContent>
                             </Tag>
                           ))}
                         </Row>

@@ -2,63 +2,98 @@
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 80px 40px;
+  padding: 40px 16px;
 }
 
-.header {
+/* The CV is a sheet of paper: fixed colours, the same in light and dark theme */
+.sheet {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 40px;
-  padding-bottom: 24px;
-  border-bottom: 2px solid var(--neutral-alpha-medium);
+  background: #fff;
+  color: #333;
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  p,
+  ul {
+    margin: 0 0 8px;
+  }
+
+  h2 {
+    margin: 20px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
 }
 
-.name {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.1;
-  margin: 0 0 8px;
+.sidebar {
+  flex: 0 0 34%;
+  padding: 32px 24px;
+  background: #1f3454;
+  color: #fff;
 }
 
-.role {
-  font-size: 1.1rem;
-  opacity: 0.7;
-  margin: 0;
+.photo {
+  display: block;
+  width: 144px;
+  height: 144px;
+  margin: 0 auto;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.contact {
-  text-align: right;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  opacity: 0.75;
+.plainList {
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin-bottom: 6px;
+  }
 }
 
-.contact a {
-  color: inherit;
-  text-decoration: none;
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 28px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+
+    span {
+      font-weight: 300;
+    }
+  }
 }
 
-.contact a:hover {
-  text-decoration: underline;
-}
-
-.section {
-  margin-bottom: 32px;
-}
-
-.sectionTitle {
+.sheet .role {
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #1f3454;
+  color: #1f3454;
   font-size: 1rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 0 0 16px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--neutral-alpha-weak);
 }
 
 .item {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+
+  ul {
+    padding-left: 18px;
+  }
 }
 
 .itemHeader {
@@ -66,45 +101,26 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 4px;
+
+  h3 {
+    margin: 0;
+    color: #1f3454;
+    font-size: 0.9rem;
+  }
+
+  span {
+    white-space: nowrap;
+  }
 }
 
-.itemTitle {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.itemSubtitle {
-  font-size: 0.85rem;
-  font-weight: 500;
-  opacity: 0.7;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.itemDesc {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin: 4px 0 0;
-  opacity: 0.75;
-}
-
-.skills {
+.references {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+  gap: 8px 24px;
 
-.skill {
-  font-size: 0.85rem;
-  padding: 4px 14px;
-  border-radius: 20px;
-  background: var(--neutral-alpha-weak);
-  opacity: 0.8;
+  p {
+    flex: 1 1 140px;
+  }
 }
 
 .printButton {
@@ -139,8 +155,10 @@
   border: 1px solid var(--neutral-alpha-medium);
 }
 
-.cvContent {
-  width: 100%;
+@media (max-width: 640px) {
+  .sheet {
+    flex-direction: column;
+  }
 }
 
 @media print {
@@ -152,16 +170,7 @@
     padding: 0;
   }
 
-  .header {
-    border-bottom-color: #000;
-  }
-
-  .sectionTitle {
-    border-bottom-color: #000;
-  }
-
-  .skill {
-    background: #eee;
+  .sheet {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

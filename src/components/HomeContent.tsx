@@ -12,7 +12,7 @@ import {
   Avatar,
 } from "@once-ui-system/core";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { person } from "@/resources";
+import { about, person } from "@/resources";
 import { ContactSection } from "@/components/ContactSection";
 
 export function HomeContent() {
@@ -45,7 +45,7 @@ export function HomeContent() {
               onBackground="neutral-strong"
               textVariant="label-default-s"
               arrow={false}
-              href="#about"
+              href="#experience"
             >
               <Row paddingY="2">{t("hero.badge")}</Row>
             </Badge>
@@ -57,7 +57,7 @@ export function HomeContent() {
           </RevealFx>
           <RevealFx translateY="4" delay={0.1} fillWidth horizontal="center" paddingBottom="8">
             <Text onBackground="brand-weak" variant="heading-default-xl">
-              {person.role}
+              {t("person.role")}
             </Text>
           </RevealFx>
           <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="32">
@@ -95,10 +95,10 @@ export function HomeContent() {
                 variant="secondary"
                 size="m"
                 weight="default"
-                suffixIcon="arrowUpRightFromSquare"
+                suffixIcon="document"
               >
                 <Row gap="8" vertical="center" paddingRight="4">
-                  {t("hero.downloadCv")}
+                  {t("cv.view")}
                 </Row>
               </Button>
             </Row>
@@ -122,6 +122,61 @@ export function HomeContent() {
               <Text variant="body-default-l" onBackground="neutral-weak">
                 {t("about.p2")}
               </Text>
+            </Column>
+          </Row>
+        </Row>
+      </Column>
+
+      {/* Work Experience Section */}
+      <Column id="experience" fillWidth paddingBottom="40">
+        <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
+          <Row flex={1} paddingLeft="l" paddingTop="24">
+            <Heading as="h2" variant="display-strong-xs" wrap="balance">
+              {t("experience.title")}
+            </Heading>
+          </Row>
+          <Row flex={3} paddingX="20">
+            <Column gap="24" fillWidth>
+              {about.experience.experiences.map((job) => (
+                <Column key={job.company} fillWidth gap="8">
+                  <Row fillWidth horizontal="between" vertical="end" gap="12" wrap>
+                    <Text variant="heading-strong-l">{job.company}</Text>
+                    <Text variant="heading-default-xs" onBackground="neutral-weak">
+                      {job.timeframe}
+                    </Text>
+                  </Row>
+                  <Text variant="body-default-s" onBackground="brand-weak">
+                    {t("experience.koolseoul.role")}
+                  </Text>
+                  <Column as="ul" gap="12">
+                    {job.achievements.map((_, index) => (
+                      <Text
+                        as="li"
+                        key={index}
+                        variant="body-default-m"
+                        onBackground="neutral-weak"
+                      >
+                        {t(`experience.koolseoul.desc${index + 1}`)}
+                      </Text>
+                    ))}
+                  </Column>
+                  {job.links && (
+                    <Row gap="8" wrap paddingTop="12">
+                      {job.links.map((link) => (
+                        <Button
+                          key={link.href}
+                          href={link.href}
+                          prefixIcon={link.icon}
+                          label={link.label}
+                          size="s"
+                          weight="default"
+                          variant="secondary"
+                        />
+                      ))}
+                    </Row>
+                  )}
+                </Column>
+              ))}
             </Column>
           </Row>
         </Row>
@@ -191,6 +246,9 @@ export function HomeContent() {
                 <Row gap="8" wrap>
                   <Tag size="l" prefixIcon="html">HTML</Tag>
                   <Tag size="l" prefixIcon="css">CSS</Tag>
+                  <Tag size="l" prefixIcon="react">React</Tag>
+                  <Tag size="l" prefixIcon="vuejs">Vue.js</Tag>
+                  <Tag size="l" prefixIcon="tailwind">Tailwind CSS</Tag>
                 </Row>
               </Column>
               <Column fillWidth gap="12">
@@ -199,6 +257,14 @@ export function HomeContent() {
                   <Tag size="l" prefixIcon="nextjs">Next.js</Tag>
                   <Tag size="l" prefixIcon="nodejs">Node.js</Tag>
                   <Tag size="l" prefixIcon="laravel">Laravel</Tag>
+                </Row>
+              </Column>
+              <Column fillWidth gap="12">
+                <Text variant="heading-strong-m">{t("skills.mobile")}</Text>
+                <Row gap="8" wrap>
+                  <Tag size="l" prefixIcon="react">React Native</Tag>
+                  <Tag size="l" prefixIcon="androidstudio">Android Studio</Tag>
+                  <Tag size="l" prefixIcon="shopify">Shopify Apps</Tag>
                 </Row>
               </Column>
               <Column fillWidth gap="12">
@@ -248,26 +314,47 @@ export function HomeContent() {
         <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
           <Row flex={1} paddingLeft="l" paddingTop="24">
             <Heading as="h2" variant="display-strong-xs" wrap="balance">
-              {t("softSkills.title")}
+              {t("skills.softSkills")}
             </Heading>
           </Row>
           <Row flex={3} paddingX="20">
             <Column gap="12" fillWidth>
               <Text variant="body-default-l" onBackground="neutral-weak">
-                {t("softSkills.desc")}
+                {t("skills.softSkills.desc")}
               </Text>
               <Row gap="8" wrap paddingTop="8">
-                <Tag size="l" prefixIcon="leadership">Leadership</Tag>
-                <Tag size="l" prefixIcon="teamwork">Teamwork</Tag>
-                <Tag size="l" prefixIcon="criticalThinking">Critical Thinking</Tag>
-                <Tag size="l" prefixIcon="timeManagement">Time Management</Tag>
-                <Tag size="l" prefixIcon="projectManagement">Project Management</Tag>
-                <Tag size="l" prefixIcon="communication">Effective Communication</Tag>
-                <Tag size="l" prefixIcon="adaptability">Adaptability</Tag>
-                <Tag size="l" prefixIcon="selfMotivation">Self Motivation</Tag>
-                <Tag size="l" prefixIcon="responsibility">Responsibility</Tag>
-                <Tag size="l" prefixIcon="respect">Respect</Tag>
+                <Tag size="l" prefixIcon="leadership">{t("softSkills.leadership")}</Tag>
+                <Tag size="l" prefixIcon="teamwork">{t("softSkills.teamwork")}</Tag>
+                <Tag size="l" prefixIcon="criticalThinking">{t("softSkills.criticalThinking")}</Tag>
+                <Tag size="l" prefixIcon="timeManagement">{t("softSkills.timeManagement")}</Tag>
+                <Tag size="l" prefixIcon="projectManagement">{t("softSkills.projectManagement")}</Tag>
+                <Tag size="l" prefixIcon="communication">{t("softSkills.communication")}</Tag>
+                <Tag size="l" prefixIcon="adaptability">{t("softSkills.adaptability")}</Tag>
+                <Tag size="l" prefixIcon="selfMotivation">{t("softSkills.selfMotivation")}</Tag>
+                <Tag size="l" prefixIcon="responsibility">{t("softSkills.responsibility")}</Tag>
+                <Tag size="l" prefixIcon="respect">{t("softSkills.respect")}</Tag>
               </Row>
+            </Column>
+          </Row>
+        </Row>
+      </Column>
+
+      {/* CV Section */}
+      <Column id="cv" fillWidth paddingBottom="40">
+        <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
+          <Row flex={1} paddingLeft="l" paddingTop="24">
+            <Heading as="h2" variant="display-strong-xs" wrap="balance">
+              {t("cv.title")}
+            </Heading>
+          </Row>
+          <Row flex={3} paddingX="20">
+            <Column gap="16">
+              <Text variant="body-default-l" onBackground="neutral-weak">
+                {t("cv.sectionDesc")}
+              </Text>
+              <Button data-border="rounded" href="/cv" size="m" weight="default">
+                {t("cv.view")}
+              </Button>
             </Column>
           </Row>
         </Row>

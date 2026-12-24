@@ -1,5 +1,6 @@
 import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person, projects } from "@/resources";
+import { T } from "@/components/T";
 import { Projects } from "@/components/projects/Projects";
 
 export async function generateMetadata() {
@@ -29,7 +30,7 @@ export default function ProjectsPage() {
         }}
       />
       <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        {projects.title}
+        <T k="projects.pageTitle" />
       </Heading>
       <Projects />
     </Column>
