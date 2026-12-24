@@ -160,6 +160,8 @@ export interface About extends BasePageConfig {
     title: string;
     /** List of work experiences */
     experiences: Array<{
+      /** Unique key, needed when two entries share a company name */
+      id?: string;
       /** Company name */
       company: string;
       /** Timeframe of employment */
