@@ -191,7 +191,7 @@ const messages: Record<string, string> = {
   "experience.kamrieng.company": "Kamrieng High School",
   "experience.nekmakVue.company": "NekMak Restaurant",
   "experience.hrpayroll.company": "HR-Payroll-System",
-  "experience.nekmak.company": "NekMak Restaurant",
+  "experience.nekmak.company": "NekMak Restaurant (First Version)",
   "experience.rental.company": "Service Rental Vehicles - VC1 Project",
   "experience.music.company": "Music Player",
   "experience.ecommerce.company": "Online Shopping (E-commerce)",

@@ -191,7 +191,7 @@ const about: About = {
         images: [],
       },
       {
-        company: "NekMak Restaurant",
+        company: "NekMak Restaurant (First Version)",
         timeframe: "May 01, 2026",
         role: "Full-stack Developer",
         achievements: [

@@ -191,7 +191,7 @@ const messages: Record<string, string> = {
   "experience.kamrieng.company": "វិទ្យាល័យកំរៀង",
   "experience.nekmakVue.company": "ភោជនីយដ្ឋាន NekMak",
   "experience.hrpayroll.company": "ប្រព័ន្ធគ្រប់គ្រងធនធានមនុស្ស និងប្រាក់ខែ",
-  "experience.nekmak.company": "ភោជនីយដ្ឋាន NekMak",
+  "experience.nekmak.company": "ភោជនីយដ្ឋាន NekMak (កំណែដំបូង)",
   "experience.rental.company": "សេវាជួលយានយន្ត - គម្រោង VC1",
   "experience.music.company": "កម្មវិធីចាក់តន្ត្រី",
   "experience.ecommerce.company": "ហាងទិញទំនិញអនឡាញ (E-commerce)",

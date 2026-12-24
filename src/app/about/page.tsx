@@ -34,7 +34,7 @@ function getProjectKey(company: string): string {
   const map: Record<string, string> = {
     "Kamrieng High School": "kamrieng",
     "HR-Payroll-System": "hrpayroll",
-    "NekMak Restaurant": "nekmak",
+    "NekMak Restaurant (First Version)": "nekmak",
     "Service Rental Vehicles - VC1 Project": "rental",
     "Music Player": "music",
     "Online Shopping (E-commerce)": "ecommerce",
