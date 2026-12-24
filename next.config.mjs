@@ -18,6 +18,13 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return ["projects", "blog"].map((section) => ({
+      source: `/${section}/lokpa-restaurant`,
+      destination: `/${section}/nekmak-restaurant`,
+      permanent: true,
+    }));
+  },
   sassOptions: {
     compiler: "modern",
     silenceDeprecations: ["legacy-js-api"],

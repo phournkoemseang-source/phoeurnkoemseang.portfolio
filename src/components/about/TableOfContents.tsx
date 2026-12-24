@@ -10,7 +10,7 @@ interface TableOfContentsProps {
     title: string;
     labelKey: string;
     display: boolean;
-    items: string[];
+    items: { id: string; label: string }[];
   }[];
   about: {
     tableOfContent: {
@@ -76,10 +76,10 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
                     gap="12"
                     paddingLeft="24"
                     vertical="center"
-                    onClick={() => scrollTo(item, 80)}
+                    onClick={() => scrollTo(item.id, 80)}
                   >
                     <Flex height="1" minWidth="8" background="neutral-strong"></Flex>
-                    <Text>{item}</Text>
+                    <Text>{item.label}</Text>
                   </Flex>
                 ))}
               </>

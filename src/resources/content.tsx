@@ -159,7 +159,8 @@ const about: About = {
         images: [],
       },
       {
-        company: "LokPa Restaurant",
+        id: "nekmakVue",
+        company: "NekMak Restaurant",
         timeframe: "May 01, 2026",
         role: "Full-stack Developer",
         achievements: [

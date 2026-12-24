@@ -34,7 +34,6 @@ function getProjectKey(company: string): string {
   const map: Record<string, string> = {
     "Kamrieng High School": "kamrieng",
     "HR-Payroll-System": "hrpayroll",
-    "LokPa Restaurant": "lokpa",
     "NekMak Restaurant": "nekmak",
     "Service Rental Vehicles - VC1 Project": "rental",
     "Music Player": "music",
@@ -59,11 +58,11 @@ function ExperienceList({ experiences }: { experiences: AboutContent["work"]["ex
   return (
     <Column fillWidth gap="l" marginBottom="40">
       {experiences.map((experience, index) => {
-        const projectKey = getProjectKey(experience.company);
+        const projectKey = experience.id ?? getProjectKey(experience.company);
         return (
           <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
             <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-              <Text id={experience.company} variant="heading-strong-l">
+              <Text id={experience.id ?? experience.company} variant="heading-strong-l">
                 <LocaleContent kh={`experience.${projectKey}.company`}>
                     {experience.company}
                   </LocaleContent>
@@ -147,25 +146,31 @@ export default function About() {
       title: about.experience.title,
       labelKey: "aboutPage.experience.title",
       display: about.experience.display,
-      items: about.experience.experiences.map((experience) => experience.company),
+      items: about.experience.experiences.map((experience) => ({
+        id: experience.id ?? experience.company,
+        label: experience.company,
+      })),
     },
     {
       title: about.work.title,
       labelKey: "aboutPage.work.title",
       display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
+      items: about.work.experiences.map((experience) => ({
+        id: experience.id ?? experience.company,
+        label: experience.company,
+      })),
     },
     {
       title: about.studies.title,
       labelKey: "aboutPage.education.title",
       display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
+      items: about.studies.institutions.map(({ name }) => ({ id: name, label: name })),
     },
     {
       title: about.technical.title,
       labelKey: "aboutPage.skills.title",
       display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
+      items: about.technical.skills.map(({ title }) => ({ id: title, label: title })),
     },
   ];
   return (
