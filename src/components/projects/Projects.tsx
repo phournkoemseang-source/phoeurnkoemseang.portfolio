@@ -39,6 +39,8 @@ export function Projects({ range, exclude }: ProjectsProps) {
           link={post.metadata.link || ""}
           github={post.metadata.github || ""}
           deploy={post.metadata.deploy || ""}
+          playStore={post.metadata.playStore}
+          website={post.metadata.website}
         />
       ))}
     </Column>

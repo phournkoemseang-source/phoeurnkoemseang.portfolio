@@ -2,11 +2,13 @@
 
 import React from "react";
 import { Column, Flex, Text } from "@once-ui-system/core";
+import { useLanguage } from "@/i18n/LanguageContext";
 import styles from "./about.module.scss";
 
 interface TableOfContentsProps {
   structure: {
     title: string;
+    labelKey: string;
     display: boolean;
     items: string[];
   }[];
@@ -19,6 +21,8 @@ interface TableOfContentsProps {
 }
 
 const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) => {
+  const { t } = useLanguage();
+
   const scrollTo = (id: string, offset: number) => {
     const element = document.getElementById(id);
     if (element) {
@@ -59,7 +63,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
               onClick={() => scrollTo(section.title, 80)}
             >
               <Flex height="1" minWidth="16" background="neutral-strong"></Flex>
-              <Text>{section.title}</Text>
+              <Text>{t(section.labelKey)}</Text>
             </Flex>
             {about.tableOfContent.subItems && (
               <>

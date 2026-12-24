@@ -1,0 +1,42 @@
+---
+title: "CartRules – Shopify App"
+publishedAt: "2026-10-15"
+summary: 'A Shopify Functions app that lets merchants attach simple rules to products: block discount codes on items that should never be marked down, and cap the quantity per order. Both rules are enforced at checkout with no code or theme edits.'
+images:
+  - "/images/projects/shopify/cartrules.jpg"
+team:
+  - name: "PHOEURN Koemseang"
+    role: "Software Developer"
+    avatar: "/images/me.jpg"
+    linkedIn: "https://www.linkedin.com/in/phoeurn-koemseang"
+link: "https://cartrules.mpctrades.com"
+github: ""
+techs:
+  - shopify
+  - typescript
+  - javascript
+deploy: ""
+---
+
+## Overview
+
+Shopify has no built-in way to exclude a product from discount codes or to limit how many units a customer can buy in one order. Merchants lose margin when a 15% code stacks on an item that is already on sale, or when one customer orders six oversized items on flat-rate shipping. CartRules fixes both in one small app.
+
+## Key Features
+
+- Block discount codes per product, collection or tag, with the merchant's own message shown at checkout instead of a generic error
+- Quantity rules: maximum and minimum per order, and group limits (for example "max 2 hoodies in total, any model")
+- Cart auto-adjust: quantities over the limit are corrected in the cart with a clear note, instead of blocking the shopper
+- Three-step rule wizard (rule type → products → message) built with Shopify Polaris for non-technical merchants
+- Rules dashboard to pause, resume and review every rule, plus scheduled rules and customer-tag exceptions
+- Runs on Shopify Functions, so it works on standard Shopify plans without Shopify Plus
+
+## What I Learned
+
+- Writing checkout and discount validation logic with Shopify Functions
+- Designing admin screens that a busy store owner can use without reading documentation
+- Handling edge cases at checkout: express payments, draft orders and exempt customers
+
+## Status
+
+Built, with a full merchant guide at [cartrules.mpctrades.com](https://cartrules.mpctrades.com).

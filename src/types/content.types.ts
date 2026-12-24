@@ -150,7 +150,9 @@ export interface About extends BasePageConfig {
     /** Description of the introduction section */
     description: React.ReactNode;
   };
-  /** Work experience section */
+  /** Employment history, same shape as the projects experience section */
+  experience: About["work"];
+  /** Projects experience section */
   work: {
     /** Whether to display work experience */
     display: boolean;
@@ -166,6 +168,8 @@ export interface About extends BasePageConfig {
       role: string;
       /** Achievements at the company */
       achievements: React.ReactNode[];
+      /** Links to published work, e.g. app store listings */
+      links?: Array<{ label: string; href: string; icon: IconName }>;
       /** Images related to the experience */
       images?: Array<{
         /** Image source path */

@@ -31,14 +31,14 @@ export default function Blog() {
         }}
       />
       <Heading marginBottom="l" variant="heading-strong-xl" marginLeft="24">
-        {blog.title}
+        <T k="blog.pageTitle" />
       </Heading>
       <Column fillWidth flex={1} gap="40">
         <Heading as="h2" variant="heading-strong-xl" marginLeft="l">
-          <T k="projects.title" />
+          <T k="blog.recentPosts" />
         </Heading>
         <Posts
-          dir={["src", "app", "projects", "posts"]}
+          dir={["src", "app", "blog", "posts"]}
           basePath="/blog"
           columns="2"
           thumbnail

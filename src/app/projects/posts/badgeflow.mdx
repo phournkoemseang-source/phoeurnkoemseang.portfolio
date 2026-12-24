@@ -1,0 +1,43 @@
+---
+title: "BadgeFlow – Shopify App"
+publishedAt: "2026-11-10"
+summary: 'A Shopify app that adds scheduled product badges such as SALE -30%, NEW or CHUSEOK on top of product images. Merchants build a campaign once and it turns itself on and off at the exact minute, without touching theme code.'
+images:
+  - "/images/projects/shopify/badgeflow.jpg"
+team:
+  - name: "PHOEURN Koemseang"
+    role: "Software Developer"
+    avatar: "/images/me.jpg"
+    linkedIn: "https://www.linkedin.com/in/phoeurn-koemseang"
+link: "https://badgeflow.mpctrades.com"
+github: ""
+techs:
+  - shopify
+  - typescript
+  - javascript
+deploy: ""
+---
+
+## Overview
+
+In BadgeFlow a badge is never a setting you leave switched on. It is a campaign: a badge, a list of products, and a start and end time. A merchant can build Black Friday in September and it runs and stops on its own. Badges are drawn as an overlay on top of the product image, so the original photos are never modified and removing a badge leaves no trace.
+
+## Key Features
+
+- Badge library with 100+ designs (sale, new arrival, holiday, low stock, shipping, eco) in five shapes, plus custom PNG/SVG/WebP uploads
+- Dynamic text variables such as `{discount_percent}`, `{inventory_qty}` and `{countdown}`, so one campaign shows the right number on every product
+- Campaign scheduling with Draft, Scheduled, Live and Ended states, switched in the shopper's browser at the exact minute
+- Separate desktop and mobile size and position, with a live preview on a real product from the store
+- Targeting by product, collection (stays dynamic) or the whole store, with up to three stacked badges per product
+- Lightweight storefront script (under 15 KB) loaded through a theme app embed
+- AI assistant and MCP connector on paid plans: merchants bring their own Claude or OpenAI key to draft campaigns in plain language; nothing goes live without a human clicking Publish
+
+## What I Learned
+
+- Building a theme app embed that works across Online Store 2.0 themes
+- Time zones and scheduling: every campaign runs in the store's time zone
+- Designing safe AI features where the assistant can only create drafts
+
+## Status
+
+Built, with a merchant guide at [badgeflow.mpctrades.com](https://badgeflow.mpctrades.com).

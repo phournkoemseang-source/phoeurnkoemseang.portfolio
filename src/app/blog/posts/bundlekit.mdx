@@ -1,0 +1,50 @@
+---
+title: 'BundleKit: Building My First Shopify App'
+publishedAt: "2026-09-15"
+summary: 'The story of my first Shopify app: bundle offers on the product page, with a checkout total that always matches what the shopper was promised.'
+image: "/images/projects/shopify/bundlekit.jpg"
+---
+
+## Overview
+
+BundleKit is the **first Shopify app I built**, on my own, as a Software Developer at Kool Seoul. It shows offers such as **"2 units, save 10%"** directly on the product page, before the cart, so shoppers see the deal while they are deciding.
+
+## The Problem
+
+Korean beauty is sold as routines, not single products. For a store shipping parcels from Seoul, the difference between a one-item order and a three-item order is most of the margin. A clear bundle offer in the right place can make that difference.
+
+## How It Works
+
+<Table
+  data={{
+    headers: [
+      { content: "Part", key: "part" },
+      { content: "Role", key: "role" },
+    ],
+    rows: [
+      ["Admin app", "Where merchants create their offers"],
+      ["Theme app extension", "Shows the offer on the product page"],
+      ["Shopify Functions", "Applies the discount at checkout"],
+    ],
+  }}
+/>
+
+The most important rule is trust: the **checkout charges exactly what the widget promised**, with no duplicate products or draft-order workarounds.
+
+## Key Features
+
+- **Quantity breaks** above the Add to cart button, with a "Most popular" badge
+- A **no-code theme block** that merchants drag into place
+- Offers for **one product, a list, a collection or the whole store**
+- **Analytics** for views, choices, orders and revenue
+- Labels in **English and French**, using the theme's own fonts and colours
+
+## What I Learned
+
+1. **How Shopify apps are structured.** The admin app, theme extensions and Functions each have their own job.
+2. **Read the requirements first.** I worked against a development store and followed the Shopify App Store requirements before submission.
+3. **Keep the widget small and fast.** It runs on every product page, so speed matters.
+
+## Learn More
+
+- **Early access:** [bundlekit.mpctrades.com](https://bundlekit.mpctrades.com)

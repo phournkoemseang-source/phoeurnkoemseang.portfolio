@@ -1,0 +1,44 @@
+---
+title: "BundleKit – Shopify App"
+publishedAt: "2026-09-15"
+summary: 'A Shopify app that puts quantity-break bundle offers ("2 units, save 10%") on the product page and guarantees the checkout charges exactly what the widget promised. My first Shopify app, built at Kool Seoul.'
+images:
+  - "/images/projects/shopify/bundlekit.jpg"
+team:
+  - name: "PHOEURN Koemseang"
+    role: "Software Developer"
+    avatar: "/images/me.jpg"
+    linkedIn: "https://www.linkedin.com/in/phoeurn-koemseang"
+link: "https://bundlekit.mpctrades.com"
+github: ""
+techs:
+  - shopify
+  - typescript
+  - javascript
+deploy: ""
+---
+
+## Overview
+
+BundleKit is a Shopify app built for MPC Trades / Kool Seoul, an online store for Korean beauty and K-pop. K-beauty is sold as routines, and for a store shipping parcels from Seoul the difference between a one-item and a three-item order is most of the margin. BundleKit shows a bundle offer directly on the product page, before the cart, so shoppers see the deal while they are deciding.
+
+This was my first Shopify app and I built it on my own during my role as a Software Developer at Kool Seoul.
+
+## Key Features
+
+- Quantity breaks on the product page: a tier selector above Add to cart ("2 units, save 10%", "3 units, save 15%") with a "Most popular" badge
+- Discount enforced at checkout with Shopify Functions, so the checkout total always matches what the widget showed, with no duplicate SKUs or draft-order workarounds
+- No-code theme block: ships as a theme app extension that merchants drag into place in the theme editor; nothing is written into theme files
+- Flexible targeting: one product, a list, a whole collection, or the entire store
+- Analytics card: offer views, tier picks, orders containing the offer, and attributed revenue
+- Localised storefront: labels in English and French, editable per shop, inheriting the theme's fonts and colours
+
+## What I Learned
+
+- How Shopify apps are structured: the admin app, theme app extensions and Shopify Functions
+- Working against a development store and following the Shopify App Store requirements before submission
+- Keeping the storefront widget small and fast, since it runs on every product page
+
+## Status
+
+Built and available through early access at [bundlekit.mpctrades.com](https://bundlekit.mpctrades.com).

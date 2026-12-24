@@ -49,7 +49,10 @@ export async function generateMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
+    image:
+      post.metadata.image ||
+      post.metadata.images[0] ||
+      `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
     path: `${projects.path}/${post.slug}`,
   });
 }
@@ -102,6 +105,24 @@ export default async function Project({
           {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
         </Text>
         <Flex gap="24" wrap marginBottom="24">
+          {post.metadata.playStore && (
+            <SmartLink
+              suffixIcon="googleplay"
+              style={{ margin: "0", width: "fit-content" }}
+              href={post.metadata.playStore}
+            >
+              <Text variant="body-default-s"><T k="project.installApp" /></Text>
+            </SmartLink>
+          )}
+          {post.metadata.website && (
+            <SmartLink
+              suffixIcon="arrowUpRightFromSquare"
+              style={{ margin: "0", width: "fit-content" }}
+              href={post.metadata.website}
+            >
+              <Text variant="body-default-s"><T k="project.website" /></Text>
+            </SmartLink>
+          )}
           {post.metadata.github && (
             <SmartLink
               suffixIcon="github"
@@ -118,6 +139,15 @@ export default async function Project({
               href={post.metadata.deploy}
             >
               <Text variant="body-default-s"><T k="project.liveDemo" /></Text>
+            </SmartLink>
+          )}
+          {post.metadata.link && (
+            <SmartLink
+              suffixIcon="arrowUpRightFromSquare"
+              style={{ margin: "0", width: "fit-content" }}
+              href={post.metadata.link}
+            >
+              <Text variant="body-default-s"><T k="project.viewProject" /></Text>
             </SmartLink>
           )}
         </Flex>

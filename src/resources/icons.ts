@@ -58,6 +58,10 @@ import {
   SiFirebase,
   SiBootstrap,
   SiPostgresql,
+  SiShopify,
+  SiAndroid,
+  SiGoogleplay,
+  SiAndroidstudio,
 } from "react-icons/si";
 
 import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, FaChartBar, FaDiagramProject } from "react-icons/fa6";
@@ -109,6 +113,11 @@ export const iconLibrary: Record<string, IconType> = {
   mysql: SiMysql,
   mongodb: SiMongodb,
   postgresql: SiPostgresql,
+  shopify: SiShopify,
+  android: SiAndroid,
+  reactnative: SiReact,
+  googleplay: SiGoogleplay,
+  androidstudio: SiAndroidstudio,
   docker: SiDocker,
   postman: SiPostman,
   wordpress: SiWordpress,

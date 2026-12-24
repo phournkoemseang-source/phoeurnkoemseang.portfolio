@@ -23,6 +23,9 @@ type Metadata = {
   github?: string;
   deploy?: string;
   techs?: string[];
+  /** Google Play listing, shown as an install button */
+  playStore?: string;
+  website?: string;
 };
 
 import { notFound } from "next/navigation";
@@ -56,6 +59,8 @@ function readMDXFile(filePath: string) {
     github: data.github || "",
     deploy: data.deploy || "",
     techs: data.techs || [],
+    playStore: data.playStore || "",
+    website: data.website || "",
   };
 
   return { metadata, content };

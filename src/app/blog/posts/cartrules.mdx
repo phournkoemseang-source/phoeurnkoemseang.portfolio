@@ -1,0 +1,41 @@
+---
+title: 'CartRules: Simple Rules for the Shopify Checkout'
+publishedAt: "2026-10-15"
+summary: 'How CartRules uses Shopify Functions to block discount codes on chosen products and limit quantities per order, with no code or theme edits.'
+image: "/images/projects/shopify/cartrules.jpg"
+---
+
+## Overview
+
+CartRules is a Shopify app that lets merchants attach simple rules to their products. It does two jobs: it **blocks discount codes** on items that should never be marked down, and it **limits the quantity** a customer can buy in one order.
+
+## The Problem
+
+Two everyday situations cost merchants money:
+
+- A 15% code is used on an item that is **already on sale**
+- One customer orders **six oversized items** on flat-rate shipping
+
+Shopify has no built-in way to stop either one, so CartRules handles both in one small app.
+
+## How It Works
+
+Merchants create a rule in three steps: choose the **rule type**, pick the **products**, then write the **message** shoppers will see. The admin screens are built with Shopify Polaris, and the rules run at checkout with **Shopify Functions**, so they work on standard Shopify plans.
+
+## Key Features
+
+- Block discount codes by **product, collection or tag**
+- **Minimum and maximum** quantities, and group limits such as "max 2 hoodies in total"
+- **Cart auto-adjust**, which corrects the quantity with a clear note instead of blocking the shopper
+- A dashboard to **pause, resume and review** every rule
+- **Scheduled rules** and exceptions for tagged customers
+
+## What I Learned
+
+1. **Checkout logic must be exact.** I learned to write discount and validation rules with Shopify Functions.
+2. **Good screens need no manual.** A busy store owner should understand the app without reading documentation.
+3. **Edge cases matter.** Express payments, draft orders and exempt customers all need to be handled.
+
+## Learn More
+
+- **Merchant guide:** [cartrules.mpctrades.com](https://cartrules.mpctrades.com)

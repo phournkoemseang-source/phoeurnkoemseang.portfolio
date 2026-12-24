@@ -5,12 +5,12 @@ const person: Person = {
   firstName: "Koemseang",
   lastName: "Pho eurn",
   name: "PHOEURN Koemseang",
-  role: "Web Developer & IT Student",
+  role: "Software Developer",
   avatar: "/images/me.jpg",
   avatarAbout: "/images/seang.png",
   email: "phournkoemseang@gmail.com",
   phone: "+855 312 326 668",
-  portfolio: "https://phournkoemseang-source.github.io/magic-portfolio",
+  portfolio: "https://phoeurnkoemseang.vercel.app",
   location: "Asia/Phnom_Penh",
   locationLabel: "Phnom Penh, Cambodia",
   languages: ["Khmer", "English"],
@@ -58,30 +58,27 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: `/api/og/generate?title=${encodeURIComponent("PHOEURN Koemseang – Software Developer")}`,
   label: "Home",
-  title: "PHOEURN Koemseang - Web Developer Portfolio | PNC Cambodia",
-  description: `Portfolio website of ${person.name}, ${person.role} at Passerelles Numeriques Cambodia`,
+  title: "PHOEURN Koemseang - Software Developer Portfolio",
+  description: `Portfolio of ${person.name}, ${person.role} at Kool Seoul building Shopify apps and mobile apps, based in Phnom Penh, Cambodia`,
   headline: (
-    <>
-      Aspiring Full-Stack Web Developer
-    </>
+    <>Software Developer</>
   ),
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
         <Text marginRight="4" onBackground="brand-medium">
-          IT Student at Passerelles Numériques Cambodia
+          Software Developer at Kool Seoul
         </Text>
       </Row>
     ),
-    href: "#about",
+    href: "#experience",
   },
   subline: (
     <>
-      Building clean, responsive, and user-friendly web applications with modern technologies.<br />
-      A passionate Web Developer & IT Student crafting modern, user-centric digital experiences from Cambodia.
+      I build Shopify apps and the Android app for an online Korean beauty and K-pop store, plus full-stack web apps with Next.js, TypeScript and Laravel.
     </>
   ),
 };
@@ -107,14 +104,41 @@ const about: About = {
     title: "About Me",
     description: (
       <>
-        I am PHOEURN Koemseang, a passionate Web Developer and IT student at Passerelles Numériques Cambodia (PNC).
-        I chose web development because it allows me to combine creativity with technical problem-solving,
-        building applications that make a real impact. My training at PNC has equipped me with strong
-        foundations in front-end and back-end technologies, and I am committed to becoming a skilled
-        full-stack developer. I enjoy collaborating on team projects, learning new technologies, and
-        continuously improving my craft.
+        I am PHOEURN Koemseang, a Software Developer at Kool Seoul in Phnom Penh. I build Shopify apps for online stores and the Android app for Ma Petite Corée, an online Korean beauty and K-pop shop, working in a small team where I test on real phones and demo my work every week. Before that, I built full-stack web projects at Passerelles Numériques Cambodia (PNC), from a bilingual school website to an HR & payroll system. I learn fastest by building real things, I ask questions early, and I care about the small details that get an app approved.
       </>
     ),
+  },
+  experience: {
+    display: true,
+    title: "Work Experience",
+    experiences: [
+      {
+        company: "Kool Seoul",
+        timeframe: "Aug 2026 - Present",
+        role: "Software Developer",
+        achievements: [
+          <>
+            Designed and built three Shopify apps on my own: BundleKit (sell products together as bundles), CartRules (rules for the shopping cart) and BadgeFlow (&quot;New&quot; and &quot;Sale&quot; badges on products).
+          </>,
+          <>
+            Followed the Shopify App Store requirements, tested against a development store, and fixed issues from review feedback before each submission.
+          </>,
+          <>
+            Built the Android app for Ma Petite Corée (Korean beauty & K-pop) with React Native and TypeScript: shop screens connected to the store, a wishlist, and back-in-stock and price-drop alerts. Working alongside the iOS developer on the same product. Both this app and the Kool Seoul Android app are now live on Google Play.
+          </>,
+          <>
+            Test on real phones, demo progress to my supervisor every week, and share updates with a five-person team.
+          </>,
+        ],
+        links: [
+          { label: "Kool Seoul on Google Play", href: "https://play.google.com/store/apps/details?id=com.koolseoul.app", icon: "googleplay" },
+          { label: "koolseoul.com", href: "https://koolseoul.com/", icon: "openLink" },
+          { label: "Ma Petite Corée on Google Play", href: "https://play.google.com/store/apps/details?id=com.mpctrades.mapetitecoree", icon: "googleplay" },
+          { label: "mapetitecoree.com", href: "https://mapetitecoree.com/", icon: "openLink" },
+        ],
+        images: [],
+      },
+    ],
   },
   work: {
     display: true,
@@ -274,6 +298,9 @@ const about: About = {
         tags: [
           { name: "HTML", icon: "html" },
           { name: "CSS", icon: "css" },
+          { name: "React", icon: "react" },
+          { name: "Vue.js", icon: "vuejs" },
+          { name: "Tailwind CSS", icon: "tailwind" },
         ],
         images: [],
       },
@@ -283,8 +310,21 @@ const about: About = {
           <>Server-side development and application frameworks.</>
         ),
         tags: [
+          { name: "Next.js", icon: "nextjs" },
           { name: "Node.js", icon: "nodejs" },
           { name: "Laravel", icon: "laravel" },
+        ],
+        images: [],
+      },
+      {
+        title: "Mobile & E-commerce",
+        description: (
+          <>Building mobile apps and Shopify apps for online stores.</>
+        ),
+        tags: [
+          { name: "React Native", icon: "react" },
+          { name: "Android Studio", icon: "androidstudio" },
+          { name: "Shopify Apps", icon: "shopify" },
         ],
         images: [],
       },
@@ -296,7 +336,9 @@ const about: About = {
         tags: [
           { name: "MySQL", icon: "mysql" },
           { name: "MongoDB", icon: "mongodb" },
-          { name: "RDBMS", icon: "postgresql" },
+          { name: "PostgreSQL", icon: "postgresql" },
+          { name: "Firebase", icon: "firebase" },
+          { name: "Supabase", icon: "supabase" },
         ],
         images: [],
       },

@@ -55,7 +55,9 @@ export function ContactSection() {
                 <Text variant="label-default-xs" onBackground="neutral-weak">
                   {t("contact.email")}
                 </Text>
-                <Text variant="body-default-m">{person.email}</Text>
+                <SmartLink href={`mailto:${person.email}`}>
+                  <Text variant="body-default-m">{person.email}</Text>
+                </SmartLink>
               </Column>
             </Row>
             {person.phone && (
@@ -65,7 +67,9 @@ export function ContactSection() {
                   <Text variant="label-default-xs" onBackground="neutral-weak">
                     {t("contact.phone")}
                   </Text>
-                  <Text variant="body-default-m">{person.phone}</Text>
+                  <SmartLink href={`tel:${person.phone.replace(/\s/g, "")}`}>
+                    <Text variant="body-default-m">{person.phone}</Text>
+                  </SmartLink>
                 </Column>
               </Row>
             )}
@@ -76,7 +80,7 @@ export function ContactSection() {
                   {t("contact.location")}
                 </Text>
                 <Text variant="body-default-m">
-                  {person.locationLabel || person.location.replace("Asia/", "")}
+                  {t("person.location")}
                 </Text>
               </Column>
             </Row>
@@ -90,7 +94,7 @@ export function ContactSection() {
                   href={social.find((s) => s.name === "LinkedIn")?.link || ""}
                 >
                   <Text variant="body-default-m">
-                    {social.find((s) => s.name === "LinkedIn")?.link?.replace("https://", "")}
+                    {social.find((s) => s.name === "LinkedIn")?.link?.replace(/^https:\/\/(www\.)?/, "")}
                   </Text>
                 </SmartLink>
               </Column>
@@ -105,7 +109,7 @@ export function ContactSection() {
                   href={social.find((s) => s.name === "GitHub")?.link || ""}
                 >
                   <Text variant="body-default-m">
-                    {social.find((s) => s.name === "GitHub")?.link?.replace("https://", "")}
+                    {social.find((s) => s.name === "GitHub")?.link?.replace(/^https:\/\/(www\.)?/, "")}
                   </Text>
                 </SmartLink>
               </Column>
@@ -182,7 +186,6 @@ function ContactFormInner() {
     subject: "",
     message: "",
   });
-  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
@@ -192,27 +195,20 @@ function ContactFormInner() {
     if (error) setError("");
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // There is no mail server behind this form: it hands the message to the visitor's email app
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSending(true);
-    setError("");
 
-    if (!formData.name || !formData.email || !formData.message) {
+    const { name, email, subject, message } = formData;
+    if (!name.trim() || !email.trim() || !message.trim()) {
       setError(t("contact.formError"));
-      setSending(false);
       return;
     }
 
-    // Simulate sending — replace with actual API later
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setSent(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch {
-      setError(t("contact.formErrorGeneric"));
-    } finally {
-      setSending(false);
-    }
+    const mailSubject = encodeURIComponent(subject.trim() || `Portfolio message from ${name}`);
+    const mailBody = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${person.email}?subject=${mailSubject}&body=${mailBody}`;
+    setSent(true);
   };
 
   if (sent) {
@@ -230,7 +226,7 @@ function ContactFormInner() {
         <Icon name="star" size="xl" onBackground="brand-strong" />
         <Heading as="h3" variant="heading-strong-l">{t("contact.thankYou")}</Heading>
         <Text variant="body-default-l" onBackground="neutral-weak" align="center">
-          {t("contact.formSuccess")}
+          {t("contact.mailtoFallback")}
         </Text>
         <Button variant="secondary" size="m" onClick={() => setSent(false)}>
           {t("contact.sendAnother")}
@@ -294,8 +290,8 @@ function ContactFormInner() {
         <Text variant="body-default-s" onBackground="danger-weak">{error}</Text>
       )}
 
-      <Button type="submit" variant="primary" size="l" fillWidth disabled={sending}>
-        {sending ? t("contact.formSending") : t("contact.formSend")}
+      <Button type="submit" variant="primary" size="l" fillWidth>
+        {t("contact.formSend")}
       </Button>
     </Column>
   );
